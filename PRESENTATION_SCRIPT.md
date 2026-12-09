@@ -1,80 +1,71 @@
 # Presentation script — Smart Exam Timetable Generator (≈7–8 min)
 
-*Italic lines = what to do on screen. Plain text = what to say. Numbers below match the default sample data.*
+*Italic = what to do on screen. Plain = what to say. Click **Load sample** first; numbers below match it. Everything covered is from the syllabus (Units II–V).*
 
 ---
 
 ## 1. Opening (30 sec)
-*Show the top of the page.*
+*Top of the page.*
 
-"Hi everyone. Our project is the **Smart Exam Timetable Generator**. The problem is simple: a college has many subjects, and many students take more than one of them. If two subjects with a common student are placed in the same time slot, that student has a clash. Doing this by hand is slow and error-prone, so we solve it with **Discrete Mathematical Structures**, specifically **graph theory, graph colouring, set theory and graph representation**. You can see these four concepts as the coloured tags at the top."
+"Our project is the **Smart Exam Timetable Generator**. The problem: many students take more than one subject, and if two subjects with a common student are in the same slot, that student has a clash. We solve it with topics from our DMS syllabus. The coloured tags at the top show which unit each part comes from: **Unit III** inclusion–exclusion, **Unit IV** graph theory and colouring, **Unit II** relations and zero-one matrices, and **Unit V** timetable scheduling."
 
-## 2. The input and Set Theory (1.5 min)
-*Scroll to "1 · Enter the data".*
+## 2. Input and sets — Unit III (1.5 min)
+*Section 1, then section 2 (Mathematics and Physics selected).*
 
-"This is the input. Each line is a subject followed by the students enrolled in it. Mathematically, **each subject is a set** of students. For example, Mathematics is the set {S01 … S06} and Physics is {S01, S02, S07, S08, S09}."
+"Each line is a subject with its enrolled students, so every subject is a **set**. Mathematics is {S01…S06} and Physics is {S01, S02, S07, S08, S09}.
 
-*Scroll to "2 · Set theory". Mathematics and Physics should already be selected.*
+The **intersection** of the two is {S01, S02}. It's not empty, so the subjects **clash**. That is our rule: *A ∩ B ≠ ∅ means conflict.*
 
-"Here we use the three set operations from our syllabus.
-- **Intersection, A ∩ B** = students in both subjects. Maths ∩ Physics = {S01, S02}. It is **not empty**, so these two subjects **clash** and must be in different slots. This is the core rule of the whole project: *A ∩ B ≠ ∅ means conflict.*
-- **Union, A ∪ B** = students affected by either exam. Here 9 students (6 + 5 − 2). That is the inclusion–exclusion principle.
-- **Difference, A − B** = students in Maths but not Physics, 4 students. And B − A, 3 students."
+Now the **Principle of Inclusion and Exclusion** from Unit III: |A ∪ B| = |A| + |B| − |A ∩ B|. Here 6 + 5 − 2 = **9** students affected, and the app checks it against the actual union. We also show the **differences** A − B and B − A: students in only one of the two."
 
-*Change B to a subject with no overlap, e.g. Biology.*
+*Change B to Biology.* "Maths ∩ Biology is the empty set, so no clash — they can share a slot."
 
-"If I pick Maths and Biology, the intersection is the empty set, so there is no clash and they can share a slot."
+## 3. Graph theory — Unit IV (1.5 min)
+*Section 3.*
 
-## 3. Graph theory (1.5 min)
-*Scroll to "3 · Conflict graph".*
+"From Unit IV: we build a **graph**. Each subject is a **vertex**, and we join two vertices by an **edge** if their intersection is non-empty."
 
-"Now we convert this into a **graph** G = (V, E). Every **subject is a vertex**. We draw an **edge** between two subjects whenever their intersection is non-empty."
+*Hover an edge.* "Hovering shows the students causing that clash. This graph has **11 vertices and 27 edges**."
 
-*Hover over an edge.*
+## 4. Graph colouring — Units IV & V (1.5 min)
+*Drag the Step slider slowly.*
 
-"Hovering an edge shows the exact students causing that conflict, which is the intersection set we just computed. The summary cards show our graph has **11 vertices and 27 edges**. The **maximum degree is 6**, meaning the busiest subject clashes with 6 others."
+"**Graph colouring**: give every vertex a colour so that adjacent vertices never share one. Here a **colour is an exam slot**, so clashing subjects are always in different slots.
 
-## 4. Graph colouring (1.5 min)
-*Drag the Step slider from 0 up to the end slowly.*
+*Switch the algorithm.* We use two colouring techniques: **greedy** in input order, and **Welsh–Powell**, which colours the highest-degree vertices first. Each vertex gets the smallest colour not used by its neighbours. The result is the **timetable scheduling via graph colouring** from Unit V."
 
-"Now the main idea: **graph colouring**. A proper colouring gives adjacent vertices different colours. We treat **each colour as an exam time slot**, so two clashing subjects can never get the same colour, and no student ever has two exams at once.
+## 5. Relations and zero-one matrix — Unit II (1 min)
+*Section 4.*
 
-I'll replay the algorithm step by step. At each step we pick a subject and give it the **smallest colour not used by its neighbours**. The default algorithm is **DSATUR**, which always picks the vertex whose neighbours already use the most different colours. We also have **Welsh–Powell**, which goes in order of highest degree first, and plain greedy."
+"From Unit II: 'two subjects clash' is a **relation R** on the set of subjects, and a relation can be written as a **zero-one matrix**. Entry (i, j) is 1 if subjects i and j clash. The orange cells are 1s.
 
-*Switch the algorithm dropdown and point at the 'time slots used' card.*
+The app checks the properties of R: it is **not reflexive** (a subject doesn't clash with itself, zero diagonal), it **is symmetric** (the matrix equals its transpose), and it is **not transitive**; the app even shows a counter-example. So R is not an equivalence relation."
 
-"Finding the absolute minimum number of colours, the **chromatic number χ(G)**, is NP-hard, so these are heuristics. But we can prove optimality: the card says **clique lower bound ω = 5**, because there are 5 subjects that all clash with each other, and they need 5 different colours. Our result uses **5 slots**, so χ(G) = ω(G) = 5 and this is **provably optimal** for this data."
+## 6. Cliques, pigeonhole, degree — Units III & V (1 min)
+*Section 5.*
 
-## 5. Adjacency matrix and list (1 min)
-*Scroll to "4 · Graph representation".*
+"From Unit V's social-network analysis: **degree centrality** — the subject with the most clashes is the hardest to schedule. And a **clique** is a set of subjects that all clash with each other. Our largest clique has **5 subjects**.
 
-"To store the graph in a computer we use two standard representations.
-- The **adjacency matrix** is an n × n table. Entry (i, j) is 1 if subjects i and j share a student. It is **symmetric** because the graph is undirected, and the **diagonal is 0** because a subject doesn't clash with itself. The orange cells are the edges.
-- The **adjacency list** gives, for each vertex, the list of its neighbours and its degree. It uses less memory when the graph is sparse. Adding up all the degrees gives 54, which is exactly 2 × the 27 edges (the handshaking lemma)."
+By the **pigeonhole principle** from Unit III, 5 subjects that all clash can't fit into fewer than 5 slots, so at least 5 slots are needed. We also show the **complement graph**: 55 − 27 = 28 edges, the pairs with no common student."
 
-## 6. The timetable and verification (1 min)
-*Scroll to "5 · Generated timetable".*
+## 7. Timetable and partition (1 min)
+*Section 6.*
 
-"Finally, the output. Each **colour class becomes one slot**: slot 1 has Mathematics and Statistics, slot 2 has Computer Science, Electronics and Biology, and so on. In graph terms each slot is an **independent set**, a set of vertices with no edges between them. The app assigns dates and sessions, skipping weekends if you tick that box.
+"Each colour class becomes one slot, with dates and sessions. We used **5 slots**, which equals the clique size, so it's **optimal**. The program verifies all 27 edges join different slots.
 
-The green bar shows the **verification**: the program checks every one of the 27 edges and confirms its two ends have different slots. You can download the timetable as CSV or print it."
+And back to Unit II: define 'A ~ B if they're in the same slot'. That is **reflexive, symmetric and transitive**, so an **equivalence relation**, and its equivalence classes are a **partition** of the subjects, shown at the bottom."
 
-## 7. Live demo and close (30 sec)
-*Click "Random data".*
-
-"It works on any data. With new random enrolments the graph, matrix, colouring and timetable all regenerate instantly, and the verification still passes."
-
-"To summarise, we used **set theory** to find clashes, **graph theory** to model them, **adjacency matrix and list** to represent the graph, and **graph colouring** to generate an optimal, clash-free timetable. Thank you — happy to take questions."
+## 8. Close (30 sec)
+*Click Random data.* "It works on any data. In summary: **relations and zero-one matrices, inclusion–exclusion and pigeonhole, graph theory and colouring, and timetable scheduling with cliques and degree centrality** — all from our syllabus. Thank you."
 
 ---
 
-## Likely questions (quick answers)
+## Likely questions
 
 | Question | Answer |
 |---|---|
-| Why not just try all assignments? | That is exponential. Colouring is NP-hard, so we use DSATUR / Welsh–Powell, which are fast and usually near-optimal. |
-| Is the result always the minimum? | Not guaranteed. We compare against the clique lower bound; when they match (as here) it is optimal. |
-| What is an independent set? | A set of vertices with no edges between them; each time slot is one. |
-| Difference between matrix and list? | Matrix: O(n²) space, O(1) edge lookup. List: O(n + e) space, better for sparse graphs. |
-| What is the chromatic number? | The fewest colours that properly colour the graph = fewest slots needed. |
-| Real-world use? | University exam scheduling, also register allocation in compilers, frequency assignment, map colouring. |
+| Is the answer always minimum? | Not guaranteed by greedy methods; but when #colours = clique size (as here) it is provably optimal by pigeonhole. |
+| Why is "clash" not an equivalence relation? | Not reflexive and not transitive. "Same slot" is. |
+| What is a clique? | A set of vertices where every pair is adjacent. |
+| What is the complement graph? | Same vertices, edges exactly where the original has none. |
+| Degree of a vertex? | Number of edges at it = number of subjects it clashes with. |

@@ -14,11 +14,11 @@
     <p class="eyebrow">Discrete Mathematical Structures</p>
     <h1>Smart Exam Timetable Generator</h1>
     <p class="lede">Each subject is a <b>vertex</b>. Two subjects are joined by an <b>edge</b> if some student takes both. Colouring the graph so that no edge joins two same-coloured vertices gives every subject a time slot with <b>zero clashes</b>.</p>
-    <nav class="concepts" aria-label="Concepts used">
-      <a href="#sets">Set Theory</a>
-      <a href="#graph">Graph Theory</a>
-      <a href="#repr">Adjacency Matrix / List</a>
-      <a href="#timetable">Graph Colouring</a>
+    <nav class="concepts" aria-label="Syllabus topics used">
+      <a href="#sets">Unit III · Inclusion–Exclusion</a>
+      <a href="#graph">Unit IV · Graph Theory &amp; Colouring</a>
+      <a href="#repr">Unit II · Relations &amp; Zero-one Matrix</a>
+      <a href="#analysis">Unit V · Timetable Scheduling</a>
     </nav>
   </div>
 </header>
@@ -58,7 +58,7 @@
   <section id="stats" class="stats" aria-live="polite"></section>
 
   <section id="sets" class="card">
-    <h2>2 · Set theory: finding clashes</h2>
+    <h2>2 · Sets &amp; the Principle of Inclusion and Exclusion</h2>
     <p class="hint">Pick two subjects. Their enrolment sets decide whether they may share a slot: <b>A ∩ B ≠ ∅</b> means a clash, so an edge is drawn.</p>
     <div class="row">
       <label class="inline">A <select id="selA"></select></label>
@@ -79,36 +79,52 @@
   </section>
 
   <section id="repr" class="card">
-    <h2>4 · Graph representation</h2>
+    <h2>4 · Relations &amp; zero-one matrix (Unit II)</h2>
     <div class="grid2">
       <div>
-        <h3>Adjacency matrix</h3>
-        <p class="hint">Entry (i, j) = 1 when subjects i and j share a student. Symmetric, zero diagonal.</p>
+        <h3>Zero-one matrix of the clash relation</h3>
+        <p class="hint">Entry (i, j) = 1 when subjects i and j share a student. This matrix is the graph's representation.</p>
         <div class="scroll"><table id="matrix" class="matrix"></table></div>
       </div>
       <div>
-        <h3>Adjacency list</h3>
-        <p class="hint">Each vertex with its neighbours (and degree).</p>
-        <ul id="alist" class="alist"></ul>
+        <h3>Properties of the relation R</h3>
+        <p class="hint">R = {(A, B) : A ≠ B and E(A) ∩ E(B) ≠ ∅}</p>
+        <ul id="relinfo" class="alist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis" class="card">
+    <h2>5 · Graph theory &amp; social-network analysis (Units IV &amp; V)</h2>
+    <div class="grid2">
+      <div>
+        <h3>Degree centrality</h3>
+        <p class="hint">Subjects with the most clashes are the hardest to place.</p>
+        <div id="deg"></div>
+      </div>
+      <div>
+        <h3>Cliques, complement &amp; pigeonhole</h3>
+        <ul id="cliqueinfo" class="alist"></ul>
       </div>
     </div>
   </section>
 
   <section id="timetable" class="card">
-    <h2>5 · Generated timetable</h2>
+    <h2>6 · Timetable scheduling via graph colouring (Unit V)</h2>
     <p class="hint">Every colour class is an <b>independent set</b>: no two subjects in it have a student in common.</p>
     <div class="scroll"><table id="ttable" class="ttable"></table></div>
     <div id="verify" class="verify"></div>
+    <div id="partition" class="partition"></div>
     <div class="row"><button id="csv" class="ghost" type="button">Download CSV</button><button id="print" class="ghost" type="button">Print</button></div>
   </section>
 
   <section class="card">
-    <h2>How it works</h2>
+    <h2>Syllabus map</h2>
     <ol class="how">
-      <li><b>Sets.</b> Each subject S has a set of students E(S).</li>
-      <li><b>Intersection.</b> Subjects A and B clash iff E(A) ∩ E(B) ≠ ∅. The union E(A) ∪ E(B) is the number of students affected by the pair, and E(A) − E(B) the students unaffected by B.</li>
-      <li><b>Graph.</b> G = (V, E) with V the subjects and an edge for every clashing pair, stored as an adjacency matrix and adjacency list.</li>
-      <li><b>Colouring.</b> A proper colouring assigns each vertex a colour so adjacent vertices differ. Colour = time slot, so the number of colours used = the number of slots needed. The minimum possible is the chromatic number χ(G); the largest clique gives a lower bound ω(G) ≤ χ(G).</li>
+      <li><b>Unit II · Relations.</b> "Subjects clash" is a relation R on the set of subjects, stored as a <b>zero-one matrix</b> and drawn as a graph. "Same slot" is an <b>equivalence relation</b> whose classes <b>partition</b> the subjects.</li>
+      <li><b>Unit III · Combinatorics.</b> The <b>Principle of Inclusion and Exclusion</b> counts students affected by two exams: |A ∪ B| = |A| + |B| − |A ∩ B|. The <b>pigeonhole principle</b> shows k mutually clashing subjects need at least k slots.</li>
+      <li><b>Unit IV · Graph Theory.</b> Definitions, subgraphs, <b>complement graph</b>, and <b>graph colouring</b>: adjacent vertices get different colours.</li>
+      <li><b>Unit V · Applications.</b> <b>Optimising timetable scheduling via graph colouring</b>, with <b>cliques</b> and <b>degree centrality</b> from social network analysis.</li>
     </ol>
   </section>
 </main>

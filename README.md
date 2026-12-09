@@ -1,13 +1,15 @@
 # Smart Exam Timetable Generator (Graph Colouring)
 
-A static website that builds a clash-free exam timetable using Discrete Mathematical Structures.
+A static website that builds a clash-free exam timetable. Every concept used comes from the course syllabus.
 
-| DMS concept | Where it is used | File |
+| Syllabus unit | Topic | Where it appears in the app |
 |---|---|---|
-| **Set theory** (∪, ∩, −) | Subjects are sets of students; `A ∩ B ≠ ∅` means a clash | `js/sets.js` |
-| **Graph theory** | Vertices = subjects, edges = clashing pairs | `js/graph.js` |
-| **Adjacency matrix / list** | Graph is stored and displayed in both forms | `js/graph.js`, section 4 of the page |
-| **Graph colouring** | Colour = time slot (DSATUR, Welsh–Powell, Greedy); verified proper; clique lower bound ω(G) ≤ χ(G) | `js/coloring.js` |
+| **Unit II** Relations | Zero-one matrices and directed graphs; equivalence relations and partitions | "Clash" relation shown as a zero-one matrix with its properties (reflexive / symmetric / transitive); "same slot" is an equivalence relation whose classes partition the subjects |
+| **Unit III** Combinatorics | Principle of Inclusion and Exclusion; pigeonhole principle | \|A ∪ B\| = \|A\| + \|B\| − \|A ∩ B\| for any two subjects; a clique of k subjects needs ≥ k slots |
+| **Unit IV** Graph Theory | Graph definitions, complements, graph colouring | Subjects = vertices, shared students = edges; complement graph; proper colouring |
+| **Unit V** Applications | Timetable scheduling via graph colouring; cliques; degree centrality | Greedy and Welsh–Powell colouring give the slots; largest clique; degree-centrality bars |
+
+Sets (union, intersection, difference) are used to decide whether two subjects clash: `E(A) ∩ E(B) ≠ ∅`.
 
 ## Run
 Open `index.html` in a browser (no build, no dependencies).

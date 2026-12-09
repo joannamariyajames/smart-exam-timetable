@@ -2,7 +2,7 @@
   "use strict";
   const { union, intersection, difference } = SetOps;
   const { buildGraph } = GraphLib;
-  const { ALGORITHMS, verify, cliqueLowerBound } = Coloring;
+  const { ALGORITHMS, verify, maxClique } = Coloring;
 
   const PALETTE = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1", "#76b7b2",
     "#edc948", "#9c755f", "#ff9da7", "#7f7f7f", "#2a9d8f", "#c44e9b", "#8c6bb1", "#1f77b4"];
@@ -88,7 +88,7 @@ Biology: S26, S27, S29, S30`;
     const { g, result, lb } = state;
     const items = [
       [g.n, "subjects (vertices)"], [g.edges.length, "clashing pairs (edges)"],
-      [Math.max(...g.degree), "max degree Δ"], [lb, "clique lower bound ω"],
+      [Math.max(...g.degree), "max degree"], [lb, "largest clique"],
       [result.slots, "time slots used"],
     ];
     $("stats").innerHTML = items.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
@@ -105,6 +105,7 @@ Biology: S26, S27, S29, S30`;
     else html += I.size
       ? `<div class="verdict clash">A ∩ B ≠ ∅ → ${I.size} shared student${I.size > 1 ? "s" : ""}: the subjects CLASH, so an edge joins them and they need different slots.</div>`
       : `<div class="verdict free">A ∩ B = ∅ → no shared students: no edge, they may share a slot.</div>`;
+    if (a !== b) html += `<div class="verdict ie">Inclusion–Exclusion: |A ∪ B| = |A| + |B| − |A ∩ B| = ${A.size} + ${B.size} − ${I.size} = ${A.size + B.size - I.size} &nbsp;✓ (matches the union below: ${union(A, B).size})</div>`;
     html += box(`A = ${esc(a)}`, A) + box(`B = ${esc(b)}`, B) +
       box("A ∪ B", union(A, B)) + box("A ∩ B", I) +
       box("A − B", difference(A, B)) + box("B − A", difference(B, A));
@@ -169,8 +170,34 @@ Biology: S26, S27, S29, S30`;
         row.map((x, j) => `<td class="${i === j ? "diag" : x ? "one" : ""}">${x}</td>`).join("") + "</tr>";
     });
     $("matrix").innerHTML = h;
-    $("alist").innerHTML = g.subjects.map((s, i) =>
-      `<li><b>${short(i)}</b> → [${g.list[i].map(short).join(", ")}] <span class="deg">deg ${g.degree[i]} · ${esc(s)}</span></li>`).join("");
+
+    const m = g.matrix, n = g.n;
+    let sym = true, trans = true, ce = "";
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      if (m[i][j] !== m[j][i]) sym = false;
+      if (m[i][j]) for (let k = 0; k < n; k++) if (m[j][k] && !m[i][k] && trans) {
+        trans = false; ce = `${short(i)} R ${short(j)} and ${short(j)} R ${short(k)} but not ${short(i)} R ${short(k)}`;
+      }
+    }
+    const row = (name, yes, why) => `<li><b>${name}</b> <span class="${yes ? "yes" : "no"}">${yes ? "Yes" : "No"}</span> <span class="deg">${why}</span></li>`;
+    $("relinfo").innerHTML =
+      row("Reflexive", false, "a subject is never paired with itself (zero diagonal)") +
+      row("Symmetric", sym, "if A clashes with B then B clashes with A (matrix is symmetric)") +
+      row("Transitive", trans, trans ? "" : ce) +
+      `<li><b>Equivalence?</b> <span class="no">No</span> <span class="deg">so clashes alone do not group subjects, but the <i>same slot</i> relation below does</span></li>`;
+  }
+
+  function renderAnalysis() {
+    const { g, clique, result } = state;
+    const maxd = Math.max(...g.degree, 1);
+    const order = g.subjects.map((s, i) => i).sort((a, b) => g.degree[b] - g.degree[a]);
+    $("deg").innerHTML = order.map((i) =>
+      `<div class="bar"><span class="bl">${esc(g.subjects[i])}</span><span class="bt"><i style="width:${(g.degree[i] / maxd) * 100}%;background:${colorOf(result.color[i])}"></i></span><b>${g.degree[i]}</b></div>`).join("");
+    const total = (g.n * (g.n - 1)) / 2;
+    $("cliqueinfo").innerHTML =
+      `<li><b>Largest clique</b> ${clique.map((i) => `<span class="chip">${esc(g.subjects[i])}</span>`).join(" ")}<br><span class="deg">${clique.length} subjects that all clash with each other</span></li>` +
+      `<li><b>Pigeonhole</b> <span class="deg">${clique.length} mutually clashing subjects placed in fewer than ${clique.length} slots would force two of them into one slot, so at least ${clique.length} slots are needed.</span></li>` +
+      `<li><b>Complement graph</b> <span class="deg">has ${total} − ${g.edges.length} = ${total - g.edges.length} edges (pairs with NO common student). Each time slot is a set of vertices that are pairwise adjacent in the complement.</span></li>`;
   }
 
   function slotDates() {
@@ -205,14 +232,17 @@ Biology: S26, S27, S29, S30`;
         `<td>${members.map(([s]) => `<span class="tag" style="background:${colorOf(c)};color:${inkOn(colorOf(c))}">${esc(s)}</span>`).join("")}</td><td>${all.size}</td></tr>`;
     }
     $("ttable").innerHTML = h;
+    const blocks = [];
+    for (let c = 0; c < result.slots; c++) blocks.push("{" + g.subjects.filter((_, i) => result.color[i] === c).join(", ") + "}");
+    $("partition").innerHTML = `<b>Equivalence relation &amp; partition.</b> Define A ~ B when A and B are in the same slot. It is reflexive, symmetric and transitive, so it is an equivalence relation, and its ${result.slots} equivalence classes partition the subjects:<div class="chips">${blocks.map((b, c) => `<span class="chip" style="border-color:${colorOf(c)}">${esc(b)}</span>`).join("")}</div>`;
     const bad = verify(g, result.color);
     const v = $("verify");
     v.className = "verify " + (bad.length ? "bad" : "ok");
     v.textContent = bad.length
       ? `✗ ${bad.length} clash(es) found`
       : `✓ Verified: all ${g.edges.length} edges join different slots, so no student has two exams at the same time. ` +
-        `Used ${result.slots} slot(s); at least ${state.lb} are unavoidable.` +
-        (result.slots === state.lb ? " This is optimal (χ(G) = ω(G))." : "");
+        `Used ${result.slots} slot(s); at least ${state.lb} are unavoidable (pigeonhole on the largest clique).` +
+        (result.slots === state.lb ? " This is optimal: the number of colours equals the clique size." : "");
   }
 
   /* ---------- main flow ---------- */
@@ -231,10 +261,11 @@ Biology: S26, S27, S29, S30`;
     const g = buildGraph(parsed.subjects, parsed.enrol);
     const algoKey = $("algo").value;
     const result = ALGORITHMS[algoKey].fn(g);
-    state = { g, enrol: parsed.enrol, result, algoKey, pos: layout(g, 700, 520), lb: cliqueLowerBound(g) };
+    state = { g, enrol: parsed.enrol, result, algoKey, pos: layout(g, 700, 520), clique: maxClique(g), lb: 0 };
     $("step").max = g.n; $("step").value = g.n;
     fillSelects();
-    renderStats(); renderSets(); renderGraph(); renderRepr(); renderTimetable();
+    state.lb = state.clique.length;
+    renderStats(); renderSets(); renderGraph(); renderRepr(); renderAnalysis(); renderTimetable();
   }
 
   function randomData() {

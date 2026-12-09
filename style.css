@@ -146,3 +146,13 @@ button.ghost{border-color:var(--c,var(--accent));color:var(--c,var(--accent))}
 .hero,.card,.stat{animation:pop .5s ease both}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#analysis{--c:#e0a800}
+.verdict.ie{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.82rem}
+.bar .bl{width:8.5em;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .bt{flex:1;background:var(--bg);border-radius:6px;height:12px;overflow:hidden}
+.bar .bt i{display:block;height:100%;border-radius:6px}
+.partition{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:.92rem}
+.partition .chips{margin-top:6px}

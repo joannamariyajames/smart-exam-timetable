@@ -25,6 +25,7 @@ for (const key of Object.keys(C.ALGORITHMS)) {
   assert.ok(r.slots >= 3, key + " used fewer than clique size");
 }
 assert.strictEqual(C.cliqueLowerBound(g), 3);
+assert.strictEqual(C.maxClique(g).length, 3);
 
 // symmetric matrix, zero diagonal
 for (let i = 0; i < g.n; i++) {
