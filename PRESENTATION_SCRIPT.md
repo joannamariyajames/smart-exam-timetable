@@ -32,7 +32,7 @@ Now the **Principle of Inclusion and Exclusion** from Unit III: |A ∪ B| = |A| 
 
 "**Graph colouring**: give every vertex a colour so that adjacent vertices never share one. Here a **colour is an exam slot**, so clashing subjects are always in different slots.
 
-*Switch the algorithm.* We use two colouring techniques: **greedy** in input order, and **Welsh–Powell**, which colours the highest-degree vertices first. Each vertex gets the smallest colour not used by its neighbours. The result is the **timetable scheduling via graph colouring** from Unit V."
+*Switch the algorithm.* We use two colouring techniques: **greedy** in input order, and a version that colours the **highest-degree vertices first**. Each vertex gets the smallest colour not used by its neighbours. The result is the **timetable scheduling via graph colouring** from Unit V."
 
 ## 5. Relations and zero-one matrix — Unit II (1 min)
 *Section 4.*

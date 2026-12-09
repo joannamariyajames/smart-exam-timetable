@@ -31,8 +31,8 @@
     return finish(g, color, steps);
   }
 
-  /** Welsh–Powell: greedy, highest degree first. */
-  function welshPowell(g) {
+  /** Greedy colouring, highest-degree vertex first. */
+  function greedyByDegree(g) {
     const order = [...Array(g.n).keys()].sort(
       (a, b) => g.degree[b] - g.degree[a] || a - b
     );
@@ -46,8 +46,8 @@
   }
 
   const ALGORITHMS = {
-    welsh: { name: "Welsh–Powell (highest degree first)", fn: welshPowell },
-    greedy: { name: "Greedy (input order)", fn: greedy },
+    degree: { name: "Greedy colouring (highest degree first)", fn: greedyByDegree },
+    greedy: { name: "Greedy colouring (input order)", fn: greedy },
   };
 
   /** Check no edge joins two same-coloured vertices. Returns list of violations. */
@@ -55,7 +55,7 @@
     return g.edges.filter(([u, v]) => color[u] === color[v]);
   }
 
-  /** Largest clique (exact, Bron–Kerbosch). ω(G) <= χ(G). */
+  /** Largest clique, found by exhaustive search. */
   function maxClique(g) {
     let best = [];
     (function bk(R, P, X) {
@@ -70,7 +70,7 @@
   }
   const cliqueLowerBound = (g) => maxClique(g).length;
 
-  const api = { greedy, welshPowell, ALGORITHMS, verify, maxClique, cliqueLowerBound };
+  const api = { greedy, greedyByDegree, ALGORITHMS, verify, maxClique, cliqueLowerBound };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Coloring = api;
 })(typeof window !== "undefined" ? window : globalThis);

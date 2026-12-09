@@ -3,7 +3,7 @@
  * Conflict graph G = (V, E):
  *   V = subjects
  *   E = { {u,v} : students(u) ∩ students(v) ≠ ∅ }
- * Stored both as an adjacency matrix and an adjacency list.
+ * Stored as a zero-one matrix (plus a neighbour list used internally by the colouring code).
  */
 (function (root) {
   "use strict";
