@@ -201,8 +201,8 @@ Biology: S26, S27, S29, S30`;
       const w = when(c);
       const date = w.date.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
       state.rows.push([c + 1, date, w.session, members.map(([s]) => s).join(" | "), all.size]);
-      h += `<tr><td><span class="slot"><i style="background:${colorOf(c)}"></i>${c + 1}</span></td><td>${esc(date)}</td><td>${w.session}</td>` +
-        `<td>${members.map(([s]) => `<span class="tag">${esc(s)}</span>`).join("")}</td><td>${all.size}</td></tr>`;
+      h += `<tr class="slotrow" style="--rc:${colorOf(c)}"><td><span class="slot"><i style="background:${colorOf(c)}"></i>${c + 1}</span></td><td>${esc(date)}</td><td>${w.session}</td>` +
+        `<td>${members.map(([s]) => `<span class="tag" style="background:${colorOf(c)};color:${inkOn(colorOf(c))}">${esc(s)}</span>`).join("")}</td><td>${all.size}</td></tr>`;
     }
     $("ttable").innerHTML = h;
     const bad = verify(g, result.color);

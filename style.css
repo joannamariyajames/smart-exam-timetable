@@ -88,3 +88,61 @@ table{border-collapse:collapse;width:100%}
 .how{margin:0;padding-left:20px} .how li{margin-bottom:6px}
 .foot{color:var(--muted);font-size:.85rem;padding-bottom:30px}
 @media print{.hero,#input,#stats,#sets,#graph,#repr,.row,.how,.foot{display:none}.card{border:0}body{background:#fff;color:#000}}
+
+/* ===== Colourful theme ===== */
+:root{
+  --pink:#ff4d8d; --orange:#ff9f1c; --yellow:#ffd23f; --green:#2ec4b6; --blue:#3a86ff; --purple:#8338ec;
+}
+body{background:
+  radial-gradient(circle at 8% 12%,color-mix(in srgb,var(--pink) 14%,transparent),transparent 35%),
+  radial-gradient(circle at 92% 30%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 35%),
+  radial-gradient(circle at 15% 80%,color-mix(in srgb,var(--green) 14%,transparent),transparent 35%),
+  var(--bg);background-attachment:fixed}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#8338ec 0%,#3a86ff 45%,#2ec4b6 100%);padding:56px 0 40px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.hero::before{width:260px;height:260px;right:-60px;top:-80px;background:radial-gradient(circle,var(--yellow),var(--orange) 60%,transparent 70%)}
+.hero::after{width:200px;height:200px;left:38%;bottom:-110px;background:radial-gradient(circle,var(--pink),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(2rem,5vw,3rem);text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.2);padding:3px 12px;border-radius:99px;opacity:1}
+.concepts a{background:rgba(255,255,255,.18);border:0;font-weight:600;transition:transform .15s}
+.concepts a:nth-child(1){background:var(--pink)}.concepts a:nth-child(2){background:var(--orange);color:#222}
+.concepts a:nth-child(3){background:var(--purple)}.concepts a:nth-child(4){background:var(--green);color:#10302d}
+.concepts a:hover{transform:translateY(-3px) rotate(-2deg)}
+.card{border-top:6px solid var(--c,var(--accent));box-shadow:0 6px 22px color-mix(in srgb,var(--c,var(--accent)) 16%,transparent)}
+#input{--c:var(--blue)}#sets{--c:var(--pink)}#graph{--c:var(--purple)}#repr{--c:var(--orange)}#timetable{--c:var(--green)}
+.card h2{color:var(--c,var(--ink))}
+button.primary{background:linear-gradient(120deg,var(--purple),var(--blue));border:0;color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--purple) 40%,transparent);transition:transform .15s}
+button.primary:hover{transform:translateY(-2px)}
+button.ghost{border-color:var(--c,var(--accent));color:var(--c,var(--accent))}
+#random{border-color:var(--pink);color:var(--pink)}
+.stat{border:0;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.12);transition:transform .15s}
+.stat:hover{transform:translateY(-3px)}
+.stat span{color:rgba(255,255,255,.9)}
+.stat:nth-child(1){background:linear-gradient(135deg,#3a86ff,#5fa8ff)}
+.stat:nth-child(2){background:linear-gradient(135deg,#ff4d8d,#ff7eb3)}
+.stat:nth-child(3){background:linear-gradient(135deg,#ff9f1c,#ffbf5e)}
+.stat:nth-child(4){background:linear-gradient(135deg,#8338ec,#a66bff)}
+.stat:nth-child(5){background:linear-gradient(135deg,#2ec4b6,#5fe0d3)}
+.setbox{border:0;border-left:6px solid var(--sc,var(--blue))}
+.setbox:nth-of-type(1){--sc:var(--blue)}.setbox:nth-of-type(2){--sc:var(--orange)}
+.setbox:nth-of-type(3){--sc:var(--purple)}.setbox:nth-of-type(4){--sc:var(--pink)}
+.setbox:nth-of-type(5){--sc:var(--green)}.setbox:nth-of-type(6){--sc:var(--yellow)}
+.setbox h3{color:var(--sc)}
+.chip{border-color:var(--sc,var(--line));}
+.graphbox{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--purple) 8%,var(--bg)),var(--bg))}
+.edge{stroke:color-mix(in srgb,var(--purple) 55%,var(--edge))}
+.node circle{filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.matrix th{background:color-mix(in srgb,var(--orange) 25%,var(--bg))}
+.matrix td.one{background:var(--orange);color:#fff}
+.alist li b{color:var(--orange)}
+.ttable th{color:#fff;background:linear-gradient(120deg,var(--green),var(--blue))}
+.ttable th:first-child{border-radius:8px 0 0 0}.ttable th:last-child{border-radius:0 8px 0 0}
+.ttable tr.slotrow td:first-child{border-left:6px solid var(--rc)}
+.ttable tr.slotrow:hover{background:color-mix(in srgb,var(--rc) 10%,transparent)}
+.tag{border:0;font-weight:600}
+.verify.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);padding:10px 14px;border-radius:10px}
+.how li::marker{color:var(--pink);font-weight:800}
+.hero,.card,.stat{animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
